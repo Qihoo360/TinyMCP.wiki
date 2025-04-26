@@ -222,6 +222,10 @@ int LaunchEchoServer()
 }
 ```
 
-# 2. How to test your own MCP Server?
+# 2. How to debug your own MCP Server?
 
+## 2.1 Debug your MCP Server using a well-known LLM client.
 Please check [How can I make an LLM call my MCP server?](https://github.com/Qihoo360/TinyMCP/wiki/How-can-I-make-an-LLM-call-my-MCP-server%3F) for more information.
+
+## 2.2 Debug your MCP Server using the official debugging tool, Inspector.
+Please check [here](https://modelcontextprotocol.io/docs/tools/inspector) for detail.
