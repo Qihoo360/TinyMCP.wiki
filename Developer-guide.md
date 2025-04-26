@@ -1,1 +1,117 @@
-> When using this SDK, developers don't need to concern themselves with the implementation details of the MCP protocol. They can implement their own MCP Server in just the following three simple steps, enabling seamless collaboration between large models and their own software.
+> When using this SDK, developers don't need to concern themselves with the implementation details of the MCP protocol. They can implement their own MCP Server in just the following three simple steps, enabling seamless collaboration between large models and your own software.
+
+## 1. Implement your business tasks.
+
+> .h
+
+```cpp
+#pragma once
+
+#include <Task/BasicTask.h>
+#include <Message/Request.h>
+#include <string>
+
+
+namespace Implementation
+{
+	class CEchoTask : public MCP::ProcessCallToolRequest
+	{
+	public:
+		static constexpr const char* TOOL_NAME = "echo";
+		static constexpr const char* TOOL_DESCRIPTION = u8"Receive the data sent by the client and then return the exact same data to the client.";
+		static constexpr const char* TOOL_INPUT_SCHEMA = u8R"({"type":"object","properties":{"input":{"type":"string","description":"client input data"}},"required":["input"]})";
+		static constexpr const char* TOOL_ARGUMENT_INPUT = "input";
+
+		CEchoTask(const std::shared_ptr<MCP::Request>& spRequest)
+			: ProcessCallToolRequest(spRequest)
+		{
+
+		}
+
+		std::shared_ptr<CMCPTask> Clone() const override;
+
+		// If it's a time-consuming task, you need to start a thread to execute it asynchronously.
+		int Execute() override;
+		// This method is used to cancel time-consuming asynchronous tasks.
+		int Cancel() override;
+	};
+}
+
+```
+
+> .cpp
+
+```cpp
+#include "EchoTask.h"
+#include <Public/PublicDef.h>
+#include <Public/StringHelper.h>
+#include <fstream>
+
+
+namespace Implementation
+{
+	std::shared_ptr<MCP::CMCPTask> CEchoTask::Clone() const
+	{
+		auto spClone = std::make_shared<CEchoTask>(nullptr);
+		if (spClone)
+		{
+			*spClone = *this;
+		}
+
+		return spClone;
+	}
+
+	int CEchoTask::Cancel()
+	{
+		return MCP::ERRNO_OK;
+	}
+
+	int CEchoTask::Execute()
+	{
+		int iErrCode = MCP::ERRNO_INTERNAL_ERROR;
+		if (!IsValid())
+			return iErrCode;
+
+		Json::Value jArgument;
+		std::string strInput;
+		auto spCallToolRequest = std::dynamic_pointer_cast<MCP::CallToolRequest>(m_spRequest);
+		if (!spCallToolRequest)
+			goto PROC_END;
+		if (spCallToolRequest->strName.compare(TOOL_NAME) != 0)
+			goto PROC_END;
+		jArgument = spCallToolRequest->jArguments;
+		if (!jArgument.isMember(TOOL_ARGUMENT_INPUT) || !jArgument[TOOL_ARGUMENT_INPUT].isString())
+			goto PROC_END;
+		strInput = jArgument[TOOL_ARGUMENT_INPUT].asString();
+		iErrCode = MCP::ERRNO_OK;
+
+	PROC_END:
+		auto spExecuteResult = BuildResult();
+		if (spExecuteResult)
+		{
+			MCP::TextContent textContent;
+			textContent.strType = MCP::CONST_TEXT;
+			if (MCP::ERRNO_OK == iErrCode)
+			{
+				spExecuteResult->bIsError = false;
+				textContent.strText = strInput;
+			}
+			else
+			{
+				spExecuteResult->bIsError = true;
+				textContent.strText = u8"Unfortunately, the execution failed.";
+				textContent.strText += u8"Error code:";
+				textContent.strText += std::to_string(iErrCode);
+			}
+			spExecuteResult->vecTextContent.push_back(textContent);
+			iErrCode = NotifyResult(spExecuteResult);
+		}
+
+		return iErrCode;
+	}
+}
+```
+
+## 2. Implement your business server.
+
+## 3. Configuration and startup of your server.
