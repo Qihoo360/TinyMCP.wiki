@@ -1,6 +1,7 @@
 > When using this SDK, developers don't need to concern themselves with the implementation details of the MCP protocol. They can implement their own MCP Server in just the following three simple steps, enabling seamless collaboration between large models and your own software.
 
 ## 1. Implement your business tasks.
+Developers can complete the corresponding business tasks by inheriting the relevant Task classes in the SDK. For example, if the business MCP Server needs to expose the Call Tool capability to the large model, it is necessary to inherit MCP::ProcessCallToolRequest.
 
 > .h
 
@@ -113,5 +114,85 @@ namespace Implementation
 ```
 
 ## 2. Implement your business server.
+To facilitate developers in extending business - related logic, developers need to inherit MCP::CMCPServer to implement their own Server sub - classes. Due to the design principles of the MCP microservice architecture, all MCP Servers should follow the single - responsibility principle. Therefore, the SDK requires the implementation of the Server class as a Singleton. Here is an example:
+
+>.h
+
+```cpp
+#pragma once
+
+#include <Entity/Server.h>
+
+
+namespace Implementation
+{
+	// A server class for business operations is declared. 
+	// It is used to customize unique logic, but it must be a singleton.
+	class CEchoServer : public MCP::CMCPServer<CEchoServer>
+	{
+	public:
+		static constexpr const char* SERVER_NAME = "echo_server";
+		static constexpr const char* SERVER_VERSION = "1.0.0.1";
+
+		// This is the initialization method, which is used to configure the Server. 
+		// The Server can be started only after the configuration is successful.
+		int Initialize() override;
+
+	private:
+		friend class MCP::CMCPServer<CEchoServer>;
+		CEchoServer() = default;
+		static CEchoServer s_Instance;
+	};
+}
+
+```
+
+>.cpp
+
+```cpp
+#include "EchoServer.h"
+#include "EchoTask.h"
+
+namespace Implementation
+{
+    int CEchoServer::Initialize()
+    {
+        // 1. Set the basic information of the Server.
+        MCP::Implementation serverInfo;
+        serverInfo.strName = Implementation::CEchoServer::SERVER_NAME;
+        serverInfo.strVersion = Implementation::CEchoServer::SERVER_VERSION;
+        SetServerInfo(serverInfo);
+
+        // 2. Register the Server's capability declaration.
+        MCP::Tools tools;
+        RegisterServerToolsCapabilities(tools);
+
+        // 3. Register the descriptions of the Server's actual capabilities and their calling methods.
+        MCP::Tool tool;
+        tool.strName = Implementation::CEchoTask::TOOL_NAME;
+        tool.strDescription = Implementation::CEchoTask::TOOL_DESCRIPTION;
+        std::string strInputSchema = Implementation::CEchoTask::TOOL_INPUT_SCHEMA;
+        Json::Reader reader;
+        Json::Value jInputSchema(Json::objectValue);
+        if (!reader.parse(strInputSchema, jInputSchema) || !jInputSchema.isObject())
+            return MCP::ERRNO_PARSE_ERROR;
+        tool.jInputSchema = jInputSchema;
+        std::vector<MCP::Tool> vecTools;
+        vecTools.push_back(tool);
+        RegisterServerTools(vecTools, false);
+
+        // 4. Register the tasks for implementing the actual capabilities.
+        auto spCallToolsTask = std::make_shared<Implementation::CEchoTask>(nullptr);
+        if (!spCallToolsTask)
+            return MCP::ERRNO_INTERNAL_ERROR;
+        RegisterToolsTasks(Implementation::CEchoTask::TOOL_NAME, spCallToolsTask);
+
+        return MCP::ERRNO_OK;
+    }
+
+    CEchoServer CEchoServer::s_Instance;
+}
+
+```
 
 ## 3. Configuration and startup of your server.
