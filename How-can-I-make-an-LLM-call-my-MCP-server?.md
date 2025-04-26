@@ -1,4 +1,4 @@
-> TinyMCP is implemented in accordance with the standard MCP protocol and can work seamlessly with any LLM client that supports the standard MCP protocol. Here, only Cursor is taken as an example for introduction.
+> TinyMCP is implemented in accordance with the standard MCP protocol and can work seamlessly with any large language model (LLM) client that supports the standard MCP protocol (such as Cursor, Claude Desktop, Cherry Studio, etc.). Here, only Cursor is taken as an example for introduction.
 
 ## 1. Download and install Cursor.
 > You can obtain the Cursor client installation package from [here](https://www.cursor.com/).
