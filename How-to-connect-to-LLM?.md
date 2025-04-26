@@ -27,4 +27,4 @@ If so, congratulations! You've successfully completed the configuration.
 
 ![image](https://github.com/user-attachments/assets/d84eacaf-a406-4b77-ad3c-f283b78670c4)
 
-
+## 3. Chat with the LLM and call the MCP Server.
