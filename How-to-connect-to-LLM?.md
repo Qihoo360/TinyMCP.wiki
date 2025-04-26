@@ -28,3 +28,6 @@ If so, congratulations! You've successfully completed the configuration.
 ![image](https://github.com/user-attachments/assets/d84eacaf-a406-4b77-ad3c-f283b78670c4)
 
 ## 3. Chat with the LLM and call the MCP Server.
+> Great! The LLM has correctly called our echo program and returned the result as expected!
+![image](https://github.com/user-attachments/assets/20b830dc-907b-4090-bd01-8f66943e7431)
+
