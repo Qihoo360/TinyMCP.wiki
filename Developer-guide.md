@@ -1,8 +1,8 @@
-# How to develop your own MCP Server?
+# 1. How to develop your own MCP Server?
 
 > When using this SDK, developers don't need to concern themselves with the implementation details of the MCP protocol. They can implement their own MCP Server in just the following three simple steps, enabling seamless collaboration between large models and your own software.
 
-## 1. Implement your business tasks.
+## 1.1 Implement your business tasks.
 Developers can complete the corresponding business tasks by inheriting the relevant Task classes in the SDK. For example, if the business MCP Server needs to expose the Call Tool capability to the large model, it is necessary to inherit MCP::ProcessCallToolRequest.
 
 > .h
@@ -115,7 +115,7 @@ namespace Implementation
 }
 ```
 
-## 2. Implement your business server.
+## 1.2 Implement your business server.
 To facilitate developers in extending business - related logic, developers need to inherit MCP::CMCPServer to implement their own Server sub - classes. Due to the design principles of the MCP microservice architecture, all MCP Servers should follow the single - responsibility principle. Therefore, the SDK requires the implementation of the Server class as a Singleton. Here is an example:
 
 >.h
@@ -197,7 +197,7 @@ namespace Implementation
 
 ```
 
-## 3. Configuration and startup of your server.
+## 1.3 Configuration and startup of your server.
 Just as shown below, after configuring and starting the Server, the large model can smoothly call the Server's capabilities.
 
 
