@@ -221,3 +221,7 @@ int LaunchEchoServer()
     return iErrCode;
 }
 ```
+
+# 2. How to test your own MCP Server?
+
+
