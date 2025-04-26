@@ -196,3 +196,26 @@ namespace Implementation
 ```
 
 ## 3. Configuration and startup of your server.
+Just as shown below, after configuring and starting the Server, the large model can smoothly call the Server's capabilities.
+
+
+```cpp
+int LaunchEchoServer()
+{
+    // 1. Configure the Server.
+    auto& server = Implementation::CEchoServer::GetInstance();
+    int iErrCode = server.Initialize();
+    if (MCP::ERRNO_OK == iErrCode)
+    {
+        // 2. Start the Server.
+        iErrCode = server.Start();
+        if (MCP::ERRNO_OK == iErrCode)
+        {
+            // 3. Stop the Server.
+            server.Stop();
+        }
+    }
+
+    return iErrCode;
+}
+```
