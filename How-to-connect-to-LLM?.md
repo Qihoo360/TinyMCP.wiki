@@ -3,4 +3,28 @@
 ## 1. Download and install Cursor
 > You can obtain the Cursor client installation package from [here](https://www.cursor.com/).
 
-## 2. Configure the MCP Server in Cursor.
+## 2. Configure the MCP server in Cursor.
+
+![image](https://github.com/user-attachments/assets/e3814993-4fb8-443e-9b4e-6239991ee00a)
+
+![image](https://github.com/user-attachments/assets/95fe3484-e9be-40f5-b26c-490306210617)
+
+![image](https://github.com/user-attachments/assets/1192ef49-4426-4b10-bdab-55f8a4843534)
+
+
+```js
+{
+  "mcpServers": {
+    "echo": {
+      "command": "G:\\code\\TinyMCP\\Example\\MCPServer\\Build\\Windows\\Debug\\MCPServer.exe",
+      "args": [""]
+    }
+  }
+}
+```
+
+If so, congratulations! You've successfully completed the configuration.
+
+![image](https://github.com/user-attachments/assets/d84eacaf-a406-4b77-ad3c-f283b78670c4)
+
+
