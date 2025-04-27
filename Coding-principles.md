@@ -1,4 +1,5 @@
 ## 1. Coding principles for the core code of the protocol SDK
+> If you want to submit a pull request (PR) to this project, you need to abide by the following principles.
 
 * In order to achieve maximum compatibility with more environments and reduce the requirements for the compiler version, code in accordance with the C++ 14 specification.
 * To maximize support for cross - system platforms (such as Windows, Linux, macOS, and Android), the core protocol part (wrapped in the MCP namespace) is implemented using only the C++ standard library, and platform - specific APIs are not used unless necessary.
