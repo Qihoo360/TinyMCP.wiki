@@ -192,6 +192,11 @@ namespace Implementation
         return MCP::ERRNO_OK;
     }
 
+    int CEchoServer::Uninitialize()
+    {
+        return MCP::ERRNO_OK;
+    }
+
     CEchoServer CEchoServer::s_Instance;
 }
 
@@ -216,6 +221,9 @@ int LaunchEchoServer()
             // 3. Stop the Server.
             server.Stop();
         }
+
+        // 4. Deinitialization
+        server.Uninitialize();
     }
 
     return iErrCode;
